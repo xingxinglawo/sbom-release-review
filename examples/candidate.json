@@ -1,0 +1,72 @@
+{
+  "bomFormat": "CycloneDX",
+  "specVersion": "1.6",
+  "version": 1,
+  "metadata": {
+    "component": {
+      "bom-ref": "root",
+      "name": "demo-cart",
+      "version": "1.0",
+      "type": "application"
+    }
+  },
+  "components": [
+    {
+      "type": "library",
+      "bom-ref": "sdk",
+      "name": "demo-sdk",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/demo-sdk@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "MIT"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "parser",
+      "name": "demo-parser",
+      "version": "2.0.0",
+      "purl": "pkg:pypi/demo-parser@2.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "GPL-3.0-only"
+          }
+        }
+      ]
+    },
+    {
+      "type": "library",
+      "bom-ref": "utils",
+      "name": "demo-utils",
+      "version": "1.0.0",
+      "purl": "pkg:pypi/demo-utils@1.0.0",
+      "licenses": [
+        {
+          "license": {
+            "id": "Apache-2.0"
+          }
+        }
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "ref": "root",
+      "dependsOn": [
+        "sdk"
+      ]
+    },
+    {
+      "ref": "sdk",
+      "dependsOn": [
+        "parser",
+        "utils"
+      ]
+    }
+  ]
+}
